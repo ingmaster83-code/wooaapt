@@ -30,7 +30,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: 실거래 최근 2개월 수집 + 가공 (확정 월은 _rawdata/trade_hist 사용)
         run: |

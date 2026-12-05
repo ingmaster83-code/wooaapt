@@ -36,6 +36,7 @@ def write_page(path, title, desc, h1, sub, crumbs, lead, body, faq):
     cr = " › ".join(('<a href="%s">%s</a>' % (u, esc(n))) if i < len(crumbs) - 1 else "<span>%s</span>" % esc(n) for i, (n, u) in enumerate(crumbs))
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     fh = "".join('<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;padding:6px 0;">%s</summary><p style="color:var(--text-muted);">%s</p></details>' % (esc(q), esc(a)) for q, a in faq)
+    ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")  # f-string 안 백슬래시는 Python 3.11에서 문법 오류
     (d / "index.html").write_text(f"""---
 layout: default
 title: "{clean(title).replace('"', "'")}"
@@ -49,7 +50,7 @@ description: "{clean(desc).replace('"', "'")}"
   <div class="ad-slot" style="margin:0 0 20px;text-align:center;">{{% include ad.html %}}</div>
   {clean(body)}
   <div style="margin-top:28px;"><h2 style="font-size:1.1rem;margin-bottom:10px;">자주 묻는 질문</h2>{fh}</div>
-  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+  <script type="application/ld+json">{ldj}</script>
 </div></div>
 <aside class="tool-sidebar"></aside>
 </div>
